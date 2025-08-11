@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday</title>
+<style>
+  html,body{height:100%;margin:0;font-family:Arial, Helvetica, sans-serif;background:#c71b1b;overflow:hidden;color:#fff}
+  /* subtle lights */
+  .lights{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255,230,120,0.06) 0 8%, transparent 18%),
+      radial-gradient(circle at 80% 30%, rgba(255,120,140,0.05) 0 10%, transparent 22%);
+    filter: blur(10px);
+  }
+
+  /* repeated "love you" background */
+  .love-bg{position:fixed;inset:0;z-index:1;pointer-events:none;padding:30px;display:flex;flex-wrap:wrap;gap:8px}
+  .love-bg .luv{font-size:10px;color:rgba(0,0,0,0.06);white-space:nowrap;user-select:none;transform-origin:center}
+
+  /* floating hearts */
+  .hearts{position:fixed;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:4;overflow:hidden}
+  .heart{position:absolute;width:22px;height:22px;background:transparent;animation:floatUp linear infinite}
+  .heart:before,.heart:after{content:'';position:absolute;width:12px;height:18px;border-radius:12px;background:#ff3b6b;top:0;left:6px}
+  .heart:after{left:0;transform:rotate(-45deg)} .heart:before{transform:rotate(45deg)}
+  @keyframes floatUp{from{transform:translateY(110vh) scale(0.6);opacity:0}10%{opacity:1}to{transform:translateY(-10vh) scale(1.1);opacity:0}}
+
+  /* modal card center */
+  .center{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:6}
+  .card{background:rgba(255,255,255,0.06);padding:20px;border-radius:14px;text-align:center;backdrop-filter:blur(6px);max-width:560px;width:92%;box-shadow:0 10px 30px rgba(0,0,0,0.25)}
+  .cake{margin:12px auto 6px;width:160px;height:100px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+  .layer{width:140px;height:60px;background:#fff;border-radius:10px;position:relative;overflow:hidden;border:5px solid rgba(255,255,255,0.08)}
+  .icing{position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(90deg,#ff9ab0,#ffc3a6);border-bottom:4px solid rgba(0,0,0,0.03)}
+  .candles{position:absolute;top:-26px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+  .candle{width:8px;height:28px;background:#ffd54f;border-radius:3px;position:relative}
+  .flame{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:12px;height:14px;border-radius:50%;background:linear-gradient(180deg,#ffd54f,#ff8a65);box-shadow:0 8px 18px rgba(255,140,30,0.15);animation:flicker 0.9s infinite}
+  @keyframes flicker{0%{transform:translateX(-50%) scaleY(1)}50%{transform:translateX(-50%) scaleY(1.15)}100%{transform:translateX(-50%) scaleY(1)}}
+
+  .title {font-weight:900;font-size:40
